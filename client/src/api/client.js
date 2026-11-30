@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // All requests go to /api (Vite proxies it to Express in development; Express serves both in production)
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: 'https://tendertrack-vtf8.onrender.com/api',
   withCredentials: true
 });
 
