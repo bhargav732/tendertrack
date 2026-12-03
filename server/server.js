@@ -37,29 +37,25 @@ const app = express();
 
 app.set('trust proxy', 1);
 
-// CORS CONFIGURATION
 const allowedOrigins = [
   'http://localhost:3000',
   'http://localhost:5173',
   'https://tendertrack-mcvy.onrender.com'
 ];
 
-const corsOptions = {
+app.use(cors({
   origin: (origin, callback) => {
     if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
+      callback(null, true);
+    } else {
+      callback(new Error(`CORS blocked: ${origin}`));
     }
-
-    console.error('CORS blocked origin:', origin);
-    return callback(new Error(`CORS blocked origin: ${origin}`));
   },
-  credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-};
+  credentials: true
+}));
 
 // Middleware
-app.use(cors(corsOptions));
+app.use(cors(allowedOrigins));
 app.use(helmet({
   contentSecurityPolicy: {
     directives: {
